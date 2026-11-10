@@ -15,6 +15,3 @@ cp "$here/boot_dispak.b6" "$run/"
 cp "$ini" "$run/boot.ini"
 cd "$run"
 
-kadopam_count() {
-    echo "### KADOPAM accesses: $(grep -cE '^DBG.*(032|0132):' log.txt)"
-}

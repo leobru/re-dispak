@@ -18,7 +18,6 @@ while kill -0 $pid 2>/dev/null; do
         kill $pid
         wait $pid 2>/dev/null || true
         echo "### PRINTED"
-        kadopam_count
         exit 0
     fi
     if [ "$(date +%s)" -ge "$deadline" ]; then
