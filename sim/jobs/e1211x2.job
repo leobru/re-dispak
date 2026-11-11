@@ -1,0 +1,20 @@
+ШИФР 419999 ЗС5^
+EEВ1А3
+*NAME E1211X2
+*ASSEM
+ PROG: ,NAME,
+      3 ,VTM , 71717B
+     14 ,VTM , ARR
+        ,ITA , 14
+        ,*50 , 1211B
+     14 ,VTM , ARR
+        ,ITA , 14
+        ,*50 , 1211B
+        ,*74 ,
+ ARR:   ,LOG , 0102030405060710
+        ,LOG , 1112131415167700
+        ,BSS , 62
+        ,END ,
+*CALL PROG
+*END FILE
+ЕКОНЕЦ
