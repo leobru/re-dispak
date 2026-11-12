@@ -21,7 +21,7 @@ SRC = src
 BUILD = build
 LSTS = $(addprefix $(BUILD)/lst/,$(addsuffix .lst,$(MODS)))
 
-.PHONY: build clean zip full
+.PHONY: build clean zip full disasm-dumps
 
 # Sources are src/*.be; listings go to build/lst, label tables to
 # build/tab, job decks to build/job, zone dumps to build/dump, the
@@ -48,3 +48,6 @@ zip:	$(addprefix $(BUILD)/txt/,$(addsuffix .txt,$(MODS)))
 	cd $(BUILD)/txt && zip -Z bzip2 -m ../listing.zip $(addsuffix .txt,$(MODS))
 
 full: clean build
+
+disasm-dumps:
+	python3 disasm-dumps.py
