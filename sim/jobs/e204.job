@@ -1,0 +1,33 @@
+ШИФР 419999 ЗС5^
+EEВ1А3
+*NAME E204
+*ASSEM
+ PROG: ,NAME,
+        ,XTA , ONE
+        ,*62 , 123B
+     14 ,VTM , ARR
+        ,ITA , 14
+        ,ASN , 40
+        ,AOX , E40
+        ,ATX , PCW
+     14 ,VTM , ARE
+        ,ITA , 14
+        ,AOX , PCW
+        ,ATX , PCW
+        ,*71 , PCW
+        ,XTA , ZERO
+        ,*50 , 204B
+        ,*74 ,
+ ZERO:  ,LOG , 0
+ ONE:   ,LOG , 1
+ E40:   ,LOG , 0010000000000000
+ PCW:   ,LOG , 0
+ ARR:   ,LOG , 0102030405060710
+        ,LOG , 1112131415167700
+        ,LOG , 2122232425262720
+        ,LOG , 3132333435363730
+ ARE:   ,LOG , 4142434445464740
+        ,END ,
+*CALL PROG
+*END FILE
+ЕКОНЕЦ
