@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Копия 2053.bin с генерацией РПГ БЭСМ.
 
-rpg.py ИЗ В
+rpg.py [--bits 34,36] ИЗ В
 
 Во всех непустых вариантах конфигурации (логическая зона 0750, раскладка - как в
 sim/consuls.py) зажигаются разряды 34 (РПГ) и 36 (обслуживается БЭСМ) слова
@@ -10,6 +10,11 @@ sim/consuls.py) зажигаются разряды 34 (РПГ) и 36 (обсл�
 ПРП 15 на процесс ГП1 (слот '55'). Раздел РПГБ (разряд 2 РАСПП) не ставится:
 при нём ГЕНС1.ПОЧП переставляет ГП на ПРП 16, а РПГ-1 в SIMH (перфоратор
 ленты pl1) даёт ПРП 15.
+
+--bits задаёт другой набор разрядов ТРАКТЫ (по умолчанию 34,36). Например,
+34,35,37 - РПГ на другой машине и «CALCOMP БЭСМ»: работа 6 РОБОТа (ГП)
+тогда отказывается от потока в поле 3 очереди, и его берёт работа 5 - слот
+'3', БЕНСОН. Без Е34 поток берёт работа 6 и будит незагруженный ГП1.
 """
 import argparse
 import struct
@@ -18,14 +23,17 @@ ZONE = (8 + 1024) * 8
 M48 = (1 << 48) - 1
 CONF = (0o750 + 4) * ZONE
 TRAKTY = 0o15
-E34_E36 = (1 << 33) | (1 << 35)
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--bits", default="34,36")
     ap.add_argument("src")
     ap.add_argument("dst")
     args = ap.parse_args()
+    bits = 0
+    for b in args.bits.split(","):
+        bits |= 1 << (int(b) - 1)
     data = bytearray(open(args.src, "rb").read())
 
     def get(i):
@@ -38,7 +46,7 @@ def main():
         first = 8 + v * 0o40
         if not get(first) & M48:
             continue
-        put(first + TRAKTY, (get(first + TRAKTY) & M48) | E34_E36)
+        put(first + TRAKTY, (get(first + TRAKTY) & M48) | bits)
     cs = 0
     for i in range(8, 8 + 1024):
         cs += get(i) & M48
