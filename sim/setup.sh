@@ -6,6 +6,13 @@ disks=${DISKS:-$HOME/git/besm6.github.io/download/disks}
 besm6=${BESM6:-$HOME/git/besm6/simh/BIN/besm6}
 
 run=$here/run
+# Симуляторы, оставшиеся от прошлых прогонов (их каталог - внутри проекта,
+# в том числе уже удалённый sim/run), убиваются безусловно.
+for p in $(pgrep -x besm6); do
+    case $(readlink "/proc/$p/cwd" 2>/dev/null) in
+    "$top"|"$top"/*) kill -9 "$p" 2>/dev/null || true ;;
+    esac
+done
 rm -rf "$run"
 mkdir -p "$run"
 cp "${IMAGE:-$top/build/2053.bin}" "$run/2053.bin"
