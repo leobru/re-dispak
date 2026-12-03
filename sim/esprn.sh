@@ -7,7 +7,7 @@
 #     1    - А1ЕС, печать на АЦПУ 1 (ONL A1); АЦПУ 0 - АЦПУ-128
 #     both - А0ЕС и А1ЕС, печать на АЦПУ 1
 #     onl  - в конфигурации АЦПУ ЕС нет; оператор включает его запросом
-#            ONL Е1 (ТР6 = 10, ТР5 = 13: 24 р. ПРЕДЕЛ, ЦИРКУЛ), печать на АЦПУ 1
+#            ONL ЕС1 (ТР6 = 10, ТР5 = 13: 24 р. ПРЕДЕЛ, ЦИРКУЛ), печать на АЦПУ 1
 # Печатает ### ESPRN OK / ### ESPRN FAILED; распечатка - sim/run/output.txt.
 here=$(cd "$(dirname "$0")" && pwd)
 mode=${1:-0}
@@ -32,7 +32,7 @@ fi
 sed "s|^attach -n prn0 output.txt\$|$prn|" "$here/boot.ini" > "$dir/boot.ini"
 # ONL A1 вместо ONL A0: ТР5 = 4.
 [ $mode = 0 ] || sed -i 's|^d 5 1$|d 5 4|' "$dir/boot.ini"
-# ONL Е1 перед ONL A1; между запросами пауза (ВЗУ ЗАПРОС гасит частые).
+# ONL ЕС1 перед ONL A1; между запросами пауза (ВЗУ ЗАПРОС гасит частые).
 [ $mode != onl ] || sed -i 's|^; Включение АЦПУ (ONL A0).$|d 6 10\nd 5 13\nset cpu req\nexpect -r "ECT.*\\n"\ngo\nstep 200000000\n|' "$dir/boot.ini"
 IMAGE=$dir/2053.bin TIMEOUT=${TIMEOUT:-60} "$here/run.sh" "${2:-$here/prime.job}" "$dir/boot.ini" > /dev/null 2>&1
 rc=$?
